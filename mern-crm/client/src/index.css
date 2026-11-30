@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #14233b;
+  --color-paper: #f3f5f9;
+  --color-line: #d9dfeb;
+  --color-muted: #55627a;
+  --color-brand: #2447d8;
+  --color-brand-dark: #1a35a8;
+  --color-lead: #e8a100;
+  --color-active: #0f8a6a;
+  --color-inactive: #8a94a6;
+  --color-danger: #b4233c;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:bg-paper;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:brightness-90;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base text-ink placeholder:text-inactive focus:border-brand focus:ring-3 focus:ring-brand/20 focus:outline-none;
+  }
+  /* Browsers draw <select> slightly shorter than text inputs. */
+  select.input {
+    min-height: 2.875rem;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-danger focus:ring-danger/20;
+  }
+
+  .text-link {
+    @apply font-semibold text-brand underline-offset-4 hover:underline;
+  }
+}
